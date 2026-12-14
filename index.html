@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Citas Médicas</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1>Centro Médico Vida Salud</h1>
+        <h2>Gestión de Citas Médicas</h2>
+
+        <form id="formularioCita">
+
+            <label for="paciente">Nombre del paciente</label>
+            <input type="text" id="paciente" required>
+
+            <label for="medico">Médico</label>
+            <select id="medico" required>
+                <option value="">Seleccione un médico</option>
+                <option value="Dr. Juan Pérez">Dr. Juan Pérez</option>
+                <option value="Dra. María López">Dra. María López</option>
+                <option value="Dr. Carlos García">Dr. Carlos García</option>
+            </select>
+
+            <label for="especialidad">Especialidad médica</label>
+            <select id="especialidad" required>
+                <option value="">Seleccione una especialidad</option>
+                <option value="general">Medicina general</option>
+                <option value="pediatria">Pediatría</option>
+                <option value="cardiologia">Cardiología</option>
+            </select>
+
+            <label for="fecha">Fecha de la cita</label>
+            <input type="date" id="fecha" required>
+
+            <label for="hora">Hora de la cita</label>
+            <input type="time" id="hora" required>
+
+            <button type="submit">Registrar cita</button>
+
+        </form>
+
+        <h2>Citas registradas</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Paciente</th>
+                    <th>Médico</th>
+                    <th>Especialidad</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaCitas"></tbody>
+        </table>
+
+        <h2>Estadísticas</h2>
+
+        <div class="estadisticas">
+            <p>Total de citas: <span id="totalCitas">0</span></p>
+            <p>Pendientes: <span id="citasPendientes">0</span></p>
+            <p>Completadas: <span id="citasCompletadas">0</span></p>
+        </div>
+
+    </div>
+
+    <script src="patrones/EstrategiaCitas.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
