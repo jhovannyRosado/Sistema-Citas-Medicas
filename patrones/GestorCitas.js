@@ -1,6 +1,5 @@
 import { EstrategiaCita } from "./EstrategiaCitas.js";
 
-// Después de refactorizar: esta clase solo gestiona, no calcula duración
 class GestorCitas {
     constructor() {
         this.citas = [];
@@ -17,6 +16,19 @@ class GestorCitas {
         }
         this.citas.push(nuevaCita);
         return true;
+    }
+
+    cancelarCita(id) {
+        const indice = this.citas.findIndex(cita => cita.id === id);
+        if (indice === -1) {
+            return false; // No existe esa cita
+        }
+        this.citas.splice(indice, 1);
+        return true;
+    }
+
+    listarCitas() {
+        return [...this.citas];
     }
 }
 
